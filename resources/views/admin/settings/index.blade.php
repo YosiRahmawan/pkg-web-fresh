@@ -3,7 +3,7 @@
 @section('title', 'Pengaturan Profil Admin')
 
 @section('content')
-    <div class="page-stack">
+    <div class="page-stack" x-data="{ cacheModalOpen: false, cacheSuccessOpen: false }">
         <!-- PROFILE HEADER -->
         <div class="page-card p-3 sm:p-5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -165,12 +165,34 @@
                 </p>
                 <div class="space-y-2">
                     <button type="button"
-                        onclick="if(confirm('Ini akan membersihkan cache aplikasi. Lanjutkan?')) { alert('Cache cleared!'); }"
-                        class="btn-sm bg-amber-100 text-amber-900 hover:bg-amber-200 text-xs sm:text-sm w-full sm:w-auto">
-                        <i data-lucide="trash-2" class="w-3 h-3 inline mr-1"></i> Bersihkan Cache
+                        @click="cacheModalOpen = true"
+                        class="btn-secondary text-amber-700 border-amber-200 bg-amber-50 hover:bg-amber-100 hover:border-amber-300 text-xs sm:text-sm w-full sm:w-auto">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5 inline mr-1"></i> Bersihkan Cache
                     </button>
                 </div>
             </div>
+
+            <!-- Cache Warning Modal -->
+            <div x-show="cacheModalOpen" x-cloak class="glass-modal-backdrop flex">
+                <div class="w-full max-w-md glass-modal-panel p-6 text-center">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-600 mb-4">
+                        <i data-lucide="alert-triangle" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Bersihkan Cache?</h3>
+                    <p class="text-sm text-slate-500 mb-6">Tindakan ini akan membersihkan data cache sementara aplikasi. Lanjutkan?</p>
+                    <div class="flex justify-center gap-3">
+                        <button type="button" class="btn-secondary text-sm" @click="cacheModalOpen = false">Batal</button>
+                        <button type="button" class="btn-primary bg-gradient-to-r from-amber-500 to-orange-600 border-0 shadow-amber-500/20 text-sm" @click="cacheModalOpen = false; cacheSuccessOpen = true; setTimeout(() => cacheSuccessOpen = false, 3000)">Ya, Bersihkan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Toast / Notification -->
+            <div x-show="cacheSuccessOpen" x-transition x-cloak class="fixed bottom-5 right-5 z-[100] flex items-center gap-3 rounded-2xl border border-emerald-200/80 bg-emerald-50/95 px-5 py-4 text-emerald-700 shadow-xl backdrop-blur-sm">
+                <i data-lucide="check-circle" class="h-5 w-5 shrink-0"></i>
+                <span class="font-semibold text-sm">Cache berhasil dibersihkan!</span>
+            </div>
+        </div>
         </div>
     </div>
 @endsection

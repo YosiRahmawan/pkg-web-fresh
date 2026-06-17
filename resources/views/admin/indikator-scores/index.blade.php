@@ -4,12 +4,6 @@
 
 @section('content')
     <div class="page-stack">
-        @if (session('success'))
-            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
-                {{ session('success') }}
-            </div>
-        @endif
-
         <div class="page-card">
             <div class="page-card-header">
                 <div>
@@ -59,17 +53,24 @@
                                         >
                                             Edit
                                         </button>
-                                        <form action="{{ route('admin.indikator-scores.destroy', $item->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn-danger" onclick="return confirm('Hapus rubrik ini?')">Hapus</button>
-                                        </form>
+                                        <button
+                                            type="button"
+                                            class="btn-danger animate-fade-in"
+                                            onclick="confirmDelete('{{ route('admin.indikator-scores.destroy', $item->id) }}', 'Hapus Rubrik?', 'Apakah Anda yakin ingin menghapus rubrik score {{ $item->score }} untuk indikator ini?')"
+                                        >
+                                            Hapus
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center text-slate-500">Belum ada rubrik score.</td>
+                                <td colspan="6" class="py-12">
+                                    <div class="flex flex-col items-center justify-center text-slate-400">
+                                        <i data-lucide="percent" class="h-10 w-10 mb-2 stroke-[1.5]"></i>
+                                        <p class="text-sm font-medium">Belum ada rubrik score.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -81,8 +82,9 @@
             </div>
         </div>
 
-        <div id="scoreModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 px-4">
-            <div class="w-full max-w-2xl rounded-lg bg-white shadow-xl">
+        <!-- Rubrik Score Modal -->
+        <div id="scoreModal" class="glass-modal-backdrop hidden">
+            <div class="w-full max-w-2xl glass-modal-panel">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h3 id="scoreModalTitle" class="page-card-title">Tambah Rubrik Score</h3>
                     <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" onclick="closeModal('scoreModal')">
@@ -146,11 +148,13 @@
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
             document.getElementById(id).classList.add('flex');
+            document.body.classList.add('overflow-y-hidden');
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
             document.getElementById(id).classList.remove('flex');
+            document.body.classList.remove('overflow-y-hidden');
         }
 
         function loadScoreSubs(kriteriaId, selectedSubId = '') {
@@ -170,6 +174,7 @@
                 });
         }
 
+        // load indicators based on competence ID
         function loadScoreIndikators(subId, selectedIndikatorId = '') {
             const indikatorDropdown = document.getElementById('score_indikator_id');
             indikatorDropdown.innerHTML = '<option value="">-- Pilih Indikator --</option>';

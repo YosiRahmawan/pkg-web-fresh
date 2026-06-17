@@ -4,12 +4,6 @@
 
 @section('content')
     <div class="page-stack">
-        @if (session('success'))
-            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
-                {{ session('success') }}
-            </div>
-        @endif
-
         <div class="page-card">
             <div class="page-card-header">
                 <div>
@@ -39,7 +33,9 @@
                                 <td>{{ $e->kelas }}</td>
                                 <td>{{ $e->tanggal }}</td>
                                 <td>
-                                    <a href="{{ asset('storage/' . $e->file) }}" target="_blank" class="link-action">Lihat File</a>
+                                    <a href="{{ asset('storage/' . $e->file) }}" target="_blank" class="link-action">
+                                        <i data-lucide="external-link" class="h-4 w-4 inline-block mr-1"></i> Lihat File
+                                    </a>
                                 </td>
                                 <td>
                                     <span class="badge {{ $e->status == 'approved' ? 'badge-success' : ($e->status == 'rejected' ? 'badge-danger' : 'badge-warning') }}">
@@ -51,12 +47,12 @@
                                         <div class="flex flex-wrap items-center gap-2">
                                             <form action="{{ route('admin.evidences.approve', $e->id) }}" method="POST">
                                                 @csrf
-                                                <button type="submit" class="btn-primary">Approve</button>
+                                                <button type="submit" class="btn-primary py-1 px-3 text-xs">Approve</button>
                                             </form>
 
                                             <form action="{{ route('admin.evidences.reject', $e->id) }}" method="POST">
                                                 @csrf
-                                                <button type="submit" class="btn-danger">Reject</button>
+                                                <button type="submit" class="btn-danger py-1 px-3 text-xs">Reject</button>
                                             </form>
                                         </div>
                                     @else
@@ -66,7 +62,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-slate-500">Belum ada evidence.</td>
+                                <td colspan="7" class="py-12">
+                                    <div class="flex flex-col items-center justify-center text-slate-400">
+                                        <i data-lucide="folder-open" class="h-10 w-10 mb-2 stroke-[1.5]"></i>
+                                        <p class="text-sm font-medium">Belum ada evidence.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>

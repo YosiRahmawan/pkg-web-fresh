@@ -48,7 +48,7 @@
                             <tr>
                                 <td>
                                     <div class="flex items-center gap-3">
-                                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-600 font-bold text-white">
+                                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 font-bold text-white shadow-sm">
                                             {{ strtoupper(substr($m['guru'], 0, 1)) }}
                                         </div>
                                         <span class="font-semibold text-slate-900">{{ $m['guru'] }}</span>
@@ -84,7 +84,7 @@
                                 </td>
                                 <td>
                                     @if ($m['evaluation_id'])
-                                        <a href="{{ route('admin.monitoring.detail', $m['evaluation_id']) }}" class="btn-secondary">Review</a>
+                                        <a href="{{ route('admin.monitoring.detail', $m['evaluation_id']) }}" class="btn-secondary py-1 px-3 text-xs">Review</a>
                                     @else
                                         <span class="text-slate-400">-</span>
                                     @endif
@@ -92,7 +92,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-slate-500">Belum ada data monitoring.</td>
+                                <td colspan="7" class="py-12">
+                                    <div class="flex flex-col items-center justify-center text-slate-400">
+                                        <i data-lucide="bar-chart-2" class="h-10 w-10 mb-2 stroke-[1.5]"></i>
+                                        <p class="text-sm font-medium">Belum ada data monitoring.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -6,286 +6,93 @@
 
     {{-- ================= HEADER ================= --}}
     <div class="mb-6">
-
-        <h1 class="
-        text-3xl
-        font-bold
-        text-slate-800
-    ">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-950">
             Dashboard Admin
         </h1>
-
-        <p class="
-        text-slate-500
-        mt-1
-    ">
+        <p class="text-slate-500 mt-1">
             Monitoring sistem penilaian kinerja guru
         </p>
-
     </div>
 
     {{-- ================= KPI CARD ================= --}}
-    <div class="
-    grid
-    grid-cols-1
-    md:grid-cols-2
-    xl:grid-cols-4
-    gap-6
-    mb-8
-">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
 
         {{-- TOTAL GURU --}}
-        <div
-            class="
-        bg-white
-        rounded-2xl
-        shadow-sm
-        p-6
-        border
-        border-slate-100
-    ">
-
-            <div class="
-            flex
-            items-center
-            justify-between
-        ">
-
+        <div class="page-card p-6">
+            <div class="flex items-center justify-between">
                 <div>
-
-                    <p class="
-                    text-sm
-                    text-slate-500
-                ">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
                         Total Guru
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-slate-800
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-slate-900">
                         {{ $totalGuru ?? 0 }}
                     </h1>
-
                 </div>
 
-                <div
-                    class="
-                w-14
-                h-14
-                rounded-2xl
-                bg-blue-100
-                flex
-                items-center
-                justify-center
-            ">
-
-                    <i data-lucide="users"
-                        class="
-                        w-7
-                        h-7
-                        text-blue-600
-                    "></i>
-
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-500/20 border border-blue-500/10 flex items-center justify-center shadow-inner">
+                    <i data-lucide="users" class="w-7 h-7 text-blue-600"></i>
                 </div>
-
             </div>
-
         </div>
 
         {{-- TOTAL PENILAI --}}
-        <div
-            class="
-        bg-white
-        rounded-2xl
-        shadow-sm
-        p-6
-        border
-        border-slate-100
-    ">
-
-            <div class="
-            flex
-            items-center
-            justify-between
-        ">
-
+        <div class="page-card p-6">
+            <div class="flex items-center justify-between">
                 <div>
-
-                    <p class="
-                    text-sm
-                    text-slate-500
-                ">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
                         Total Penilai
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-slate-800
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-slate-900">
                         {{ $totalPenilai ?? 0 }}
                     </h1>
-
                 </div>
 
-                <div
-                    class="
-                w-14
-                h-14
-                rounded-2xl
-                bg-green-100
-                flex
-                items-center
-                justify-center
-            ">
-
-                    <i data-lucide="user-check"
-                        class="
-                        w-7
-                        h-7
-                        text-green-600
-                    "></i>
-
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-emerald-500/20 border border-emerald-500/10 flex items-center justify-center shadow-inner">
+                    <i data-lucide="user-check" class="w-7 h-7 text-emerald-600"></i>
                 </div>
-
             </div>
-
         </div>
 
         {{-- TOTAL EVIDENCE --}}
-        <div
-            class="
-        bg-white
-        rounded-2xl
-        shadow-sm
-        p-6
-        border
-        border-slate-100
-    ">
-
-            <div class="
-            flex
-            items-center
-            justify-between
-        ">
-
+        <div class="page-card p-6">
+            <div class="flex items-center justify-between">
                 <div>
-
-                    <p class="
-                    text-sm
-                    text-slate-500
-                ">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
                         Total Evidence
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-slate-800
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-slate-900">
                         {{ $totalEvidence ?? 0 }}
                     </h1>
-
                 </div>
 
-                <div
-                    class="
-                w-14
-                h-14
-                rounded-2xl
-                bg-orange-100
-                flex
-                items-center
-                justify-center
-            ">
-
-                    <i data-lucide="folder-open"
-                        class="
-                        w-7
-                        h-7
-                        text-orange-600
-                    "></i>
-
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-500/20 border border-orange-500/10 flex items-center justify-center shadow-inner">
+                    <i data-lucide="folder-open" class="w-7 h-7 text-orange-600"></i>
                 </div>
-
             </div>
-
         </div>
 
         {{-- TOTAL PENILAIAN --}}
-        <div
-            class="
-        bg-white
-        rounded-2xl
-        shadow-sm
-        p-6
-        border
-        border-slate-100
-    ">
-
-            <div class="
-            flex
-            items-center
-            justify-between
-        ">
-
+        <div class="page-card p-6">
+            <div class="flex items-center justify-between">
                 <div>
-
-                    <p class="
-                    text-sm
-                    text-slate-500
-                ">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">
                         Total Penilaian
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-slate-800
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-slate-900">
                         {{ $totalEvaluation ?? 0 }}
                     </h1>
-
                 </div>
 
-                <div
-                    class="
-                w-14
-                h-14
-                rounded-2xl
-                bg-purple-100
-                flex
-                items-center
-                justify-center
-            ">
-
-                    <i data-lucide="clipboard-check"
-                        class="
-                        w-7
-                        h-7
-                        text-purple-600
-                    "></i>
-
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/10 to-violet-500/20 border border-violet-500/10 flex items-center justify-center shadow-inner">
+                    <i data-lucide="clipboard-check" class="w-7 h-7 text-violet-600"></i>
                 </div>
-
             </div>
-
         </div>
 
     </div>
 
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3 mb-8">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 xl:col-span-2">
+        <div class="page-card p-6 xl:col-span-2">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800">Performa Periode</h2>
@@ -297,7 +104,7 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <div class="page-card p-6">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800">Status Evaluasi</h2>
@@ -311,244 +118,83 @@
     </div>
 
     {{-- ================= SECOND SECTION ================= --}}
-    <div class="
-    grid
-    grid-cols-1
-    xl:grid-cols-3
-    gap-6
-    mb-8
-">
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
 
         {{-- STATUS EVIDENCE --}}
-        <div
-            class="
-        xl:col-span-2
-        bg-white
-        rounded-2xl
-        shadow-sm
-        border
-        border-slate-100
-        p-6
-    ">
-
-            <div class="
-            flex
-            items-center
-            justify-between
-            mb-6
-        ">
-
-                <h2 class="
-                text-lg
-                font-bold
-                text-slate-800
-            ">
+        <div class="xl:col-span-2 page-card p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-lg font-bold text-slate-800">
                     Statistik Evidence
                 </h2>
-
             </div>
 
-            <div class="
-            grid
-            grid-cols-1
-            md:grid-cols-3
-            gap-4
-        ">
-
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {{-- APPROVED --}}
-                <div
-                    class="
-                bg-green-50
-                rounded-2xl
-                p-5
-                border
-                border-green-100
-            ">
-
-                    <p class="
-                    text-sm
-                    text-green-700
-                ">
+                <div class="bg-emerald-500/5 rounded-2xl p-5 border border-emerald-500/10">
+                    <p class="text-sm font-semibold text-emerald-700">
                         Approved
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-green-600
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-emerald-600">
                         {{ $approvedEvidence ?? 0 }}
                     </h1>
-
                 </div>
 
                 {{-- PENDING --}}
-                <div
-                    class="
-                bg-yellow-50
-                rounded-2xl
-                p-5
-                border
-                border-yellow-100
-            ">
-
-                    <p class="
-                    text-sm
-                    text-yellow-700
-                ">
+                <div class="bg-amber-500/5 rounded-2xl p-5 border border-amber-500/10">
+                    <p class="text-sm font-semibold text-amber-700">
                         Pending
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-yellow-600
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-amber-600">
                         {{ $pendingEvidence ?? 0 }}
                     </h1>
-
                 </div>
 
                 {{-- REJECTED --}}
-                <div
-                    class="
-                bg-red-50
-                rounded-2xl
-                p-5
-                border
-                border-red-100
-            ">
-
-                    <p class="
-                    text-sm
-                    text-red-700
-                ">
+                <div class="bg-red-500/5 rounded-2xl p-5 border border-red-500/10">
+                    <p class="text-sm font-semibold text-red-700">
                         Rejected
                     </p>
-
-                    <h1
-                        class="
-                    text-3xl
-                    font-bold
-                    mt-2
-                    text-red-600
-                ">
+                    <h1 class="text-3xl font-extrabold mt-2 text-red-600">
                         {{ $rejectedEvidence ?? 0 }}
                     </h1>
-
                 </div>
-
             </div>
-
         </div>
 
         {{-- PERIODE AKTIF --}}
-        <div
-            class="
-        bg-white
-        rounded-2xl
-        shadow-sm
-        border
-        border-slate-100
-        p-6
-    ">
-
-            <div class="
-            flex
-            items-center
-            justify-between
-            mb-6
-        ">
-
-                <h2 class="
-                text-lg
-                font-bold
-                text-slate-800
-            ">
+        <div class="page-card p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-lg font-bold text-slate-800">
                     Periode Aktif
                 </h2>
-
-                <i data-lucide="calendar-range"
-                    class="
-                    w-5
-                    h-5
-                    text-blue-600
-                "></i>
-
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                    <i data-lucide="calendar-range" class="w-4 h-4 text-cyan-600"></i>
+                </div>
             </div>
 
             @if ($activePeriod)
-                <div
-                    class="
-                bg-blue-50
-                rounded-2xl
-                p-5
-                border
-                border-blue-100
-            ">
-
-                    <h3
-                        class="
-                    text-xl
-                    font-bold
-                    text-blue-700
-                ">
+                <div class="bg-cyan-500/5 rounded-2xl p-5 border border-cyan-500/10">
+                    <h3 class="text-xl font-bold text-cyan-700">
                         {{ $activePeriod->name }}
                     </h3>
-
-                    <p
-                        class="
-                    text-sm
-                    text-slate-500
-                    mt-2
-                ">
-                        {{ $activePeriod->start_date }}
-                        -
-                        {{ $activePeriod->end_date }}
+                    <p class="text-sm text-slate-500 mt-2">
+                        {{ $activePeriod->start_date }} - {{ $activePeriod->end_date }}
                     </p>
-
-                    <div
-                        class="
-                    mt-4
-                    inline-flex
-                    items-center
-                    px-3
-                    py-1
-                    rounded-full
-                    bg-green-100
-                    text-green-700
-                    text-xs
-                    font-semibold
-                ">
+                    <div class="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 text-xs font-semibold border border-emerald-500/10">
                         ACTIVE
                     </div>
-
                 </div>
             @else
-                <div
-                    class="
-                bg-slate-50
-                rounded-2xl
-                p-5
-                text-center
-                text-slate-500
-            ">
-
+                <div class="bg-slate-500/5 rounded-2xl p-5 text-center text-slate-400">
                     Belum ada periode aktif
-
                 </div>
             @endif
-
         </div>
 
     </div>
 
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3 mb-8">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 xl:col-span-2">
+        <div class="page-card p-6 xl:col-span-2">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800">Top Guru Performance</h2>
@@ -560,7 +206,7 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <div class="page-card p-6">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800">Rata-rata Sekolah</h2>
@@ -573,10 +219,10 @@
                     <div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="font-medium text-slate-700">{{ $kriteria }}</span>
-                            <span class="font-bold text-slate-900">{{ $score }}</span>
+                            <span class="font-bold text-slate-950">{{ $score }}</span>
                         </div>
                         <div class="mt-2 h-2 rounded-full bg-slate-100 overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500"
+                            <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 shadow-sm"
                                 style="width: {{ min(100, max(0, $score)) }}%"></div>
                         </div>
                     </div>
@@ -590,194 +236,69 @@
     </div>
 
     {{-- ================= RANKING GURU ================= --}}
-    <div class="
-    bg-white
-    rounded-2xl
-    shadow-sm
-    border
-    border-slate-100
-    p-6
-">
-
-        <div class="
-        flex
-        items-center
-        justify-between
-        mb-6
-    ">
-
+    <div class="page-card p-6">
+        <div class="flex items-center justify-between mb-6">
             <div>
-
-                <h2 class="
-                text-xl
-                font-bold
-                text-slate-800
-            ">
+                <h2 class="text-lg font-bold text-slate-800">
                     Ranking Guru
                 </h2>
-
-                <p class="
-                text-sm
-                text-slate-500
-                mt-1
-            ">
+                <p class="text-sm text-slate-500 mt-1">
                     Berdasarkan final score penilaian
                 </p>
-
             </div>
-
         </div>
 
         <div class="overflow-x-auto">
-
-            <table class="
-            w-full
-            border-separate
-            border-spacing-y-2
-        ">
-
+            <table class="w-full border-separate border-spacing-y-2">
                 <thead>
-
-                    <tr
-                        class="
-                    text-left
-                    text-slate-500
-                    text-sm
-                ">
-
-                        <th class="pb-3">#</th>
-                        <th class="pb-3">Guru</th>
-                        <th class="pb-3">Mata Pelajaran</th>
-                        <th class="pb-3">Final Score</th>
-                        <th class="pb-3">Status</th>
-
+                    <tr class="text-left text-slate-500 text-xs uppercase tracking-wider font-bold">
+                        <th class="pb-3 px-4">#</th>
+                        <th class="pb-3 px-4">Guru</th>
+                        <th class="pb-3 px-4">Mata Pelajaran</th>
+                        <th class="pb-3 px-4">Final Score</th>
+                        <th class="pb-3 px-4">Status</th>
                     </tr>
-
                 </thead>
-
                 <tbody>
-
                     @forelse($rankingGuru ?? [] as $item)
-                        <tr
-                            class="
-                        bg-slate-50
-                        hover:bg-slate-100
-                        transition
-                    ">
-
-                            <td
-                                class="
-                            p-4
-                            rounded-l-2xl
-                            font-bold
-                        ">
+                        <tr class="bg-slate-500/5 hover:bg-slate-500/10 transition-colors">
+                            <td class="p-4 rounded-l-2xl font-bold text-slate-800">
                                 #{{ $loop->iteration }}
                             </td>
-
                             <td class="p-4">
-
-                                <div
-                                    class="
-                                flex
-                                items-center
-                                gap-3
-                            ">
-
-                                    <div
-                                        class="
-                                    w-10
-                                    h-10
-                                    rounded-full
-                                    bg-blue-600
-                                    flex
-                                    items-center
-                                    justify-center
-                                    text-white
-                                    font-bold
-                                ">
-
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold shadow-sm">
                                         {{ strtoupper(substr($item['guru']->user->name, 0, 1)) }}
-
                                     </div>
-
                                     <div>
-
-                                        <h4
-                                            class="
-                                        font-semibold
-                                        text-slate-800
-                                    ">
+                                        <h4 class="font-semibold text-slate-950">
                                             {{ $item['guru']->user->name }}
                                         </h4>
-
                                     </div>
-
                                 </div>
-
                             </td>
-
-                            <td class="p-4">
+                            <td class="p-4 text-slate-600">
                                 {{ $item['guru']->subject }}
                             </td>
-
-                            <td
-                                class="
-                            p-4
-                            font-bold
-                            text-blue-600
-                        ">
+                            <td class="p-4 font-bold text-cyan-600">
                                 {{ $item['score'] }}
                             </td>
-
-                            <td
-                                class="
-                            p-4
-                            rounded-r-2xl
-                        ">
-
-                                <span
-                                    class="
-                                px-3
-                                py-1
-                                rounded-full
-                                text-xs
-                                font-semibold
-                                bg-green-100
-                                text-green-700
-                            ">
-
+                            <td class="p-4 rounded-r-2xl">
+                                <span class="badge badge-success">
                                     Finalized
-
                                 </span>
-
                             </td>
-
                         </tr>
-
                     @empty
-
                         <tr>
-
-                            <td colspan="5"
-                                class="
-                                text-center
-                                py-10
-                                text-slate-400
-                            ">
-
+                            <td colspan="5" class="text-center py-10 text-slate-400">
                                 Belum ada data ranking guru
-
                             </td>
-
                         </tr>
                     @endforelse
-
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
 
 @endsection

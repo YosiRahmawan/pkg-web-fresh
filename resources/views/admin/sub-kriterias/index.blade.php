@@ -4,12 +4,6 @@
 
 @section('content')
     <div class="page-stack">
-        @if (session('success'))
-            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
-                {{ session('success') }}
-            </div>
-        @endif
-
         <div class="page-card">
             <div class="page-card-header">
                 <div>
@@ -50,17 +44,24 @@
                                         >
                                             Edit
                                         </button>
-                                        <form action="{{ route('admin.sub-kriterias.destroy', $sub->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn-danger" onclick="return confirm('Hapus kompetensi ini?')">Hapus</button>
-                                        </form>
+                                        <button
+                                            type="button"
+                                            class="btn-danger animate-fade-in"
+                                            onclick="confirmDelete('{{ route('admin.sub-kriterias.destroy', $sub->id) }}', 'Hapus Kompetensi?', 'Apakah Anda yakin ingin menghapus kompetensi {{ $sub->name }}?')"
+                                        >
+                                            Hapus
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center text-slate-500">Belum ada kompetensi.</td>
+                                <td colspan="5" class="py-12">
+                                    <div class="flex flex-col items-center justify-center text-slate-400">
+                                        <i data-lucide="layers-3" class="h-10 w-10 mb-2 stroke-[1.5]"></i>
+                                        <p class="text-sm font-medium">Belum ada kompetensi.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -72,8 +73,9 @@
             </div>
         </div>
 
-        <div id="createSubModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 px-4">
-            <div class="w-full max-w-lg rounded-lg bg-white shadow-xl">
+        <!-- Create Kompetensi Modal -->
+        <div id="createSubModal" class="glass-modal-backdrop hidden">
+            <div class="w-full max-w-lg glass-modal-panel">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h3 class="page-card-title">Tambah Kompetensi</h3>
                     <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" onclick="closeModal('createSubModal')">
@@ -91,8 +93,9 @@
             </div>
         </div>
 
-        <div id="editSubModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 px-4">
-            <div class="w-full max-w-lg rounded-lg bg-white shadow-xl">
+        <!-- Edit Kompetensi Modal -->
+        <div id="editSubModal" class="glass-modal-backdrop hidden">
+            <div class="w-full max-w-lg glass-modal-panel">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h3 class="page-card-title">Edit Kompetensi</h3>
                     <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" onclick="closeModal('editSubModal')">
@@ -116,11 +119,13 @@
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
             document.getElementById(id).classList.add('flex');
+            document.body.classList.add('overflow-y-hidden');
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
             document.getElementById(id).classList.remove('flex');
+            document.body.classList.remove('overflow-y-hidden');
         }
 
         function openEditSubModal(id, kriteriaId, kode, name, bobot) {

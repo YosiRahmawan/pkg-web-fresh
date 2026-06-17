@@ -34,18 +34,23 @@
                                 <td>{{ $assignment->guru->user->name }}</td>
                                 <td>{{ $assignment->period->name }}</td>
                                 <td>
-                                    <form action="{{ route('admin.assignments.destroy', $assignment->id) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn-danger" onclick="return confirm('Hapus assignment ini?')">
-                                            Hapus
-                                        </button>
-                                    </form>
+                                    <button
+                                        type="button"
+                                        class="btn-danger animate-fade-in"
+                                        onclick="confirmDelete('{{ route('admin.assignments.destroy', $assignment->id) }}', 'Hapus Assignment?', 'Apakah Anda yakin ingin menghapus assignment penilai {{ $assignment->penilai->name }} untuk guru {{ $assignment->guru->user->name }}?')"
+                                    >
+                                        Hapus
+                                    </button>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center text-slate-500">Belum ada assignment.</td>
+                                <td colspan="4" class="py-12">
+                                    <div class="flex flex-col items-center justify-center text-slate-400">
+                                        <i data-lucide="user-check" class="h-10 w-10 mb-2 stroke-[1.5]"></i>
+                                        <p class="text-sm font-medium">Belum ada assignment.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -53,8 +58,9 @@
             </div>
         </div>
 
-        <div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 px-4">
-            <div class="w-full max-w-lg rounded-lg bg-white shadow-xl">
+        <!-- Tambah Assignment Modal -->
+        <div id="modal" class="glass-modal-backdrop hidden">
+            <div class="w-full max-w-lg glass-modal-panel">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h3 class="page-card-title">Tambah Assignment</h3>
                     <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" onclick="closeModal()">
@@ -105,11 +111,13 @@
         function openModal() {
             document.getElementById('modal').classList.remove('hidden');
             document.getElementById('modal').classList.add('flex');
+            document.body.classList.add('overflow-y-hidden');
         }
 
         function closeModal() {
             document.getElementById('modal').classList.add('hidden');
             document.getElementById('modal').classList.remove('flex');
+            document.body.classList.remove('overflow-y-hidden');
         }
     </script>
 @endsection

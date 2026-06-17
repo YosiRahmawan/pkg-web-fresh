@@ -4,12 +4,6 @@
 
 @section('content')
     <div class="page-stack">
-        @if (session('success'))
-            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
-                {{ session('success') }}
-            </div>
-        @endif
-
         <div class="page-card">
             <div class="page-card-header">
                 <div>
@@ -58,18 +52,24 @@
                                             )">
                                             Edit
                                         </button>
-                                        <form action="{{ route('admin.gurus.destroy', $guru->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn-danger"
-                                                onclick="return confirm('Hapus guru ini?')">Hapus</button>
-                                        </form>
+                                        <button
+                                            type="button"
+                                            class="btn-danger animate-fade-in"
+                                            onclick="confirmDelete('{{ route('admin.gurus.destroy', $guru->id) }}', 'Hapus Guru?', 'Apakah Anda yakin ingin menghapus profil guru {{ $guru->user->name }}?')"
+                                        >
+                                            Hapus
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center text-slate-500">Belum ada data guru.</td>
+                                <td colspan="6" class="py-12">
+                                    <div class="flex flex-col items-center justify-center text-slate-400">
+                                        <i data-lucide="users" class="h-10 w-10 mb-2 stroke-[1.5]"></i>
+                                        <p class="text-sm font-medium">Belum ada data guru.</p>
+                                    </div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -81,8 +81,9 @@
             </div>
         </div>
 
-        <div id="createGuruModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 px-4">
-            <div class="w-full max-w-3xl rounded-lg bg-white shadow-xl">
+        <!-- Create Guru Modal -->
+        <div id="createGuruModal" class="glass-modal-backdrop hidden">
+            <div class="w-full max-w-3xl glass-modal-panel">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h3 class="page-card-title">Tambah Guru</h3>
                     <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
@@ -134,8 +135,9 @@
             </div>
         </div>
 
-        <div id="editGuruModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/50 px-4">
-            <div class="w-full max-w-3xl rounded-lg bg-white shadow-xl">
+        <!-- Edit Guru Modal -->
+        <div id="editGuruModal" class="glass-modal-backdrop hidden">
+            <div class="w-full max-w-3xl glass-modal-panel">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <h3 class="page-card-title">Edit Guru</h3>
                     <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
@@ -190,11 +192,13 @@
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
             document.getElementById(id).classList.add('flex');
+            document.body.classList.add('overflow-y-hidden');
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
             document.getElementById(id).classList.remove('flex');
+            document.body.classList.remove('overflow-y-hidden');
         }
 
         function openEditGuruModal(id, userId, userName, jabatanId, nip, subject, phone, address) {

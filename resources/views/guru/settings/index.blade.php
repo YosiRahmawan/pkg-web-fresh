@@ -202,14 +202,10 @@
                                             <p class="mt-2 text-sm leading-6 text-slate-600">{{ $achievement['description'] }}</p>
                                         @endif
                                     </div>
-                                    <form method="POST" action="{{ route('guru.settings.deleteAchievement', ['achievement_id' => $achievement['id']]) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <input type="hidden" name="achievement_id" value="{{ $achievement['id'] }}">
-                                        <button type="submit" class="btn-danger text-xs" onclick="return confirm('Hapus pencapaian ini?')">
-                                            <i data-lucide="trash" class="h-3 w-3"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn-danger text-xs animate-fade-in"
+                                        onclick="confirmDelete('{{ route('guru.settings.deleteAchievement', ['achievement_id' => $achievement['id']]) }}', 'Hapus Pencapaian?', 'Apakah Anda yakin ingin menghapus pencapaian ini?')">
+                                        <i data-lucide="trash" class="h-3 w-3"></i>
+                                    </button>
                                 </div>
                             </div>
                         @endforeach
@@ -270,14 +266,10 @@
                                             </a>
                                         @endif
                                     </div>
-                                    <form method="POST" action="{{ route('guru.settings.deleteCertification', ['certification_id' => $cert['id']]) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <input type="hidden" name="certification_id" value="{{ $cert['id'] }}">
-                                        <button type="submit" class="btn-danger text-xs" onclick="return confirm('Hapus sertifikasi ini?')">
-                                            <i data-lucide="trash" class="h-3 w-3"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn-danger text-xs animate-fade-in"
+                                        onclick="confirmDelete('{{ route('guru.settings.deleteCertification', ['certification_id' => $cert['id']]) }}', 'Hapus Sertifikasi?', 'Apakah Anda yakin ingin menghapus sertifikasi ini?')">
+                                        <i data-lucide="trash" class="h-3 w-3"></i>
+                                    </button>
                                 </div>
                             </div>
                         @endforeach
