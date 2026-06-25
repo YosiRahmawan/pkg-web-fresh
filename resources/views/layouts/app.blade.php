@@ -61,6 +61,7 @@
                 'items' => [
                     ['label' => 'Evidence', 'route' => 'guru.evidence.index', 'active' => 'guru.evidence.*', 'icon' => 'folder-check'],
                     ['label' => 'Self Assessment', 'route' => 'guru.self-assessment.index', 'active' => 'guru.self-assessment.*', 'icon' => 'clipboard-check'],
+                    ['label' => 'Portofolio', 'route' => 'guru.portofolio.index', 'active' => 'guru.portofolio.*', 'icon' => 'award'],
                 ],
             ],
         ],
@@ -110,6 +111,20 @@
         :root { color-scheme: light; }
         :root.dark { color-scheme: dark; }
     </style>
+
+    <!-- Script Anti-Flicker untuk membaca LocalStorage sebelum render -->
+    <script>
+        (function() {
+            try {
+                const theme = localStorage.getItem('theme') || 'auto';
+                if (theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
@@ -317,38 +332,37 @@
     </div>
 
     <script>
-        // Apply theme preference on load
-        (function() {
-            const theme = '{{ auth()->user()->theme_preference ?? 'light' }}';
-            const html = document.documentElement;
-
-            function applyTheme(t) {
-                if (t === 'dark') {
-                    html.classList.add('dark');
-                } else if (t === 'light') {
-                    html.classList.remove('dark');
-                } else if (t === 'auto') {
-                    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                        html.classList.add('dark');
-                    } else {
-                        html.classList.remove('dark');
-                    }
+        // Watch for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                if (e.matches) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
                 }
             }
+        });
 
-            applyTheme(theme);
-
-            // Watch for system theme changes when auto
-            if (theme === 'auto') {
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-                    if (e.matches) {
-                        html.classList.add('dark');
+        // Global handler for Theme Selection Dropdown
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeSelect = document.getElementById('theme-select');
+            if (themeSelect) {
+                // 1. Sync dropdown with localStorage on load
+                themeSelect.value = localStorage.getItem('theme') || 'auto';
+                
+                // 2. Listen to changes
+                themeSelect.addEventListener('change', function() {
+                    const newTheme = this.value;
+                    localStorage.setItem('theme', newTheme);
+                    
+                    if (newTheme === 'dark' || (newTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                        document.documentElement.classList.add('dark');
                     } else {
-                        html.classList.remove('dark');
+                        document.documentElement.classList.remove('dark');
                     }
                 });
             }
-        })();
+        });
 
         const renderIcons = () => {
             if (window.lucide) {

@@ -42,9 +42,11 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'email' => 'required|email|unique:users',
+            'email' => 'required|email|indisposable|unique:users',
             'password' => 'required|min:6',
             'role_id' => 'required'
+        ], [
+            'email.indisposable' => 'Email sekali pakai atau palsu tidak diperbolehkan untuk SIMPEG.'
         ]);
 
         User::create([
@@ -84,9 +86,11 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'name' => 'required',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|indisposable|unique:users,email,' . $user->id,
             'password' => 'nullable|min:6',
             'role_id' => 'required'
+        ], [
+            'email.indisposable' => 'Email sekali pakai atau palsu tidak diperbolehkan untuk SIMPEG.'
         ]);
 
         $payload = [

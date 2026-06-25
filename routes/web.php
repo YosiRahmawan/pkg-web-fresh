@@ -216,6 +216,13 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () {
         [EvidenceController::class, 'destroy']
     )->name('guru.evidence.destroy');
 
+    // PORTOFOLIO
+    Route::get('/portofolio', [App\Http\Controllers\Guru\PortofolioController::class, 'index'])->name('guru.portofolio.index');
+    Route::post('/portofolio/pencapaian', [App\Http\Controllers\Guru\PortofolioController::class, 'storePencapaian'])->name('guru.portofolio.storePencapaian');
+    Route::delete('/portofolio/pencapaian', [App\Http\Controllers\Guru\PortofolioController::class, 'deletePencapaian'])->name('guru.portofolio.deletePencapaian');
+    Route::post('/portofolio/sertifikasi', [App\Http\Controllers\Guru\PortofolioController::class, 'storeSertifikasi'])->name('guru.portofolio.storeSertifikasi');
+    Route::delete('/portofolio/sertifikasi', [App\Http\Controllers\Guru\PortofolioController::class, 'deleteSertifikasi'])->name('guru.portofolio.deleteSertifikasi');
+
 
     Route::get('/self-assessment', [App\Http\Controllers\Guru\SelfAssessmentController::class, 'index'])->name('guru.self-assessment.index');
 
