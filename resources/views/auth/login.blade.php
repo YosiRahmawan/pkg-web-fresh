@@ -18,49 +18,38 @@
     </style>
 </head>
 
-<body class="font-sans antialiased bg-white text-slate-800 m-0 p-0 min-h-screen overflow-x-hidden">
-    <main class="w-full h-screen min-h-screen m-0 p-0 overflow-hidden flex flex-col md:flex-row bg-white">
-        <!-- Left Side: Visual Area with Padding & Rounded Shape -->
-        <section class="w-full md:w-1/2 h-[380px] md:h-full p-4 md:p-6 bg-white flex flex-col">
-            <div class="relative w-full h-full rounded-3xl overflow-hidden flex flex-col justify-between p-8 lg:p-12 shadow-sm">
-                <!-- Background Image -->
-                <img src="{{ asset('assets/images/GambarLogin.jpeg') }}" class="absolute inset-0 w-full h-full object-cover object-center" alt="Background Image">
-                
-                <!-- Dark Navy Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-br from-[#0c1524]/90 via-[#0f1e36]/80 to-[#102a45]/85 mix-blend-multiply"></div>
-                <!-- Cyan/Teal Accent Overlay -->
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(20,184,166,0.35),transparent_60%)]"></div>
+<body class="font-sans antialiased text-slate-800 dark:text-slate-200 m-0 bg-slate-50 dark:bg-slate-950">
+    <!-- Main Full Screen Container -->
+    <main class="min-h-screen w-full flex bg-slate-50 dark:bg-slate-950 overflow-hidden">
+        
+        <!-- Left Column: Image Area -->
+        <section class="hidden md:flex md:w-1/2 h-screen relative flex-col items-center justify-center p-12 text-white">
+            <!-- Background Image & Overlay -->
+            <img src="{{ asset('assets/images/GambarLogin.jpeg') }}" class="absolute inset-0 w-full h-full object-cover z-0" alt="Background Image">
+            <div class="absolute inset-0 bg-slate-900/50 z-10"></div>
 
-                <div class="relative z-10 flex flex-col h-full justify-between">
-                    <div>
-                        <!-- Tagline badge -->
-                        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/95 backdrop-blur-md border border-white/15 shadow-sm tracking-wide self-start">
-                            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
-                            Sistem Penilaian Kinerja Guru
-                        </div>
-                    </div>
-                    
-                    <div class="mt-auto">
-                        <h1 class="text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight text-white">
-                            SIMPEG MTSS <br class="hidden lg:inline" />JIDRIS ASSALAM
-                        </h1>
-                        <p class="mt-3 text-xs lg:text-sm leading-relaxed text-slate-300 font-light">
-                            Portal terpadu untuk pengelolaan data guru, evidence, monitoring, dan penilaian kinerja madrasah.
-                        </p>
-                    </div>
-                </div>
+            <!-- Top Content -->
+            <div class="absolute top-10 left-10 z-20 flex items-center gap-3">
+                <img src="{{ asset('assets/images/logo sekolah.jpeg') }}" class="h-10 w-auto rounded-lg shadow-sm" alt="Logo School">
+                <span class="font-bold tracking-wider text-sm uppercase text-white">SIMPEG <span class="text-blue-400">MTSS Jidris Assalam</span></span>
+            </div>
+
+            <!-- Centered Minimalist Glassmorphism Box -->
+            <div class="relative z-20 bg-slate-950/40 backdrop-blur-md border border-white/10 shadow-2xl rounded-2xl p-8 max-w-sm text-center">
+                <h3 class="text-lg md:text-xl font-bold tracking-tight text-white mb-3">Mewujudkan Integritas & Kinerja Madrasah Unggulan</h3>
+                <p class="text-xs md:text-sm text-slate-200/90 leading-relaxed font-light">Selamat datang di Portal SIMPEG MTSS Jidris Assalam. Mari bersama tingkatkan kualitas mutu pendidikan melalui monitoring kinerja guru yang transparan, akuntabel, dan terintegrasi.</p>
             </div>
         </section>
 
-        <!-- Right Side: Form Area (Centered & Touching Edges) -->
-        <section class="w-full md:w-1/2 h-full bg-white flex flex-col justify-center items-center px-8 md:px-20 overflow-y-auto">
-            <div class="w-full max-w-md my-auto text-slate-800 py-8">
-                <div class="mb-8 flex flex-col items-center md:items-start">
+        <!-- Right Column: Form Area -->
+        <section class="w-full md:w-1/2 h-screen flex flex-col justify-center items-center p-8 md:p-16 bg-white dark:bg-slate-900">
+            <div class="w-full max-w-md flex flex-col">
+                <div class="mb-8 flex flex-col items-center">
                     <!-- School Logo -->
-                    <img src="{{ asset('assets/images/logo sekolah.jpeg') }}" class="h-20 w-auto object-contain mb-4 rounded-xl shadow-sm border border-slate-100/50" alt="Logo School">
+                    <img src="{{ asset('assets/images/logo sekolah.jpeg') }}" class="h-16 w-auto object-contain mb-6 rounded-xl shadow-sm border border-slate-100/50 dark:border-slate-800" alt="Logo School">
                     
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Masuk ke akun</h2>
-                    <p class="mt-1.5 text-sm text-slate-500 font-medium">Gunakan email dan password yang sudah terdaftar.</p>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight text-center">Masuk ke akun</h2>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400 font-medium text-center">Gunakan email dan password yang sudah terdaftar.</p>
                 </div>
 
                 <x-auth-session-status class="mb-5" :status="session('status')" />
@@ -70,14 +59,14 @@
 
                     <!-- Email Field -->
                     <div class="space-y-1.5">
-                        <label for="email" class="text-sm font-semibold text-slate-700">Email</label>
+                        <label for="email" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Email</label>
                         <input
                             id="email"
                             type="email"
                             name="email"
                             value="{{ old('email') }}"
-                            placeholder="mangOci@mail.com"
-                            class="block w-full py-3 px-4 rounded-xl border border-slate-200 bg-slate-50/20 text-slate-800 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 focus:bg-white focus:outline-none"
+                            placeholder="Enter your email"
+                            class="block w-full py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm shadow-sm transition placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                             required
                             autofocus
                             autocomplete="username"
@@ -87,20 +76,20 @@
 
                     <!-- Password Field -->
                     <div x-data="{ showPassword: false }" class="space-y-1.5">
-                        <label for="password" class="text-sm font-semibold text-slate-700">Password</label>
+                        <label for="password" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
                         <div class="relative mt-1">
                             <input
                                 id="password"
                                 :type="showPassword ? 'text' : 'password'"
                                 name="password"
-                                placeholder="••••••••"
-                                class="block w-full py-3 pl-4 pr-11 rounded-xl border border-slate-200 bg-slate-50/20 text-slate-800 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 focus:bg-white focus:outline-none"
+                                placeholder="Enter your password"
+                                class="block w-full py-3 pl-4 pr-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm shadow-sm transition placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                                 required
                                 autocomplete="current-password"
                             >
                             <button
                                 type="button"
-                                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-teal-600 transition-colors duration-150 focus:outline-none"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-blue-600 transition-colors duration-150 focus:outline-none"
                                 @click="showPassword = !showPassword"
                             >
                                 <!-- Eye Icon (when hidden) -->
@@ -119,25 +108,25 @@
 
                     <!-- Remember & Forgot Options -->
                     <div class="flex items-center justify-between gap-3 text-sm">
-                        <label for="remember_me" class="inline-flex items-center gap-2 font-medium text-slate-600 cursor-pointer">
+                        <label for="remember_me" class="inline-flex items-center gap-2 font-medium text-slate-600 dark:text-slate-400 cursor-pointer">
                             <input
                                 id="remember_me"
                                 type="checkbox"
                                 name="remember"
-                                class="rounded border-slate-300 text-teal-600 shadow-sm focus:ring-teal-500 focus:ring-offset-0 transition cursor-pointer"
+                                class="rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-blue-600 shadow-sm focus:ring-blue-500 focus:ring-offset-0 transition cursor-pointer"
                             >
                             Ingat saya
                         </label>
 
                         @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}" class="font-semibold text-teal-600 hover:text-teal-800 transition-colors">
+                            <a href="{{ route('password.request') }}" class="font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">
                                 Lupa password?
                             </a>
                         @endif
                     </div>
 
                     <!-- Submit Button -->
-                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl text-white font-semibold shadow-lg shadow-teal-600/15 hover:shadow-teal-600/25 bg-gradient-to-r from-blue-800 to-teal-500 hover:from-blue-900 hover:to-teal-600 active:scale-[0.98] transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-teal-500/50 cursor-pointer">
+                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl text-white font-semibold shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer mt-4">
                         Login
                     </button>
                 </form>

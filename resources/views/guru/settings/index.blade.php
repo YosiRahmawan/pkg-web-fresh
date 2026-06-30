@@ -26,8 +26,8 @@
 
                     <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                         <p class="text-xs font-semibold uppercase tracking-[.18em] text-slate-500 dark:text-slate-400">Preferensi Tema</p>
-                        <!-- Menggunakan id="theme-select-guru" sesuai permintaan -->
-                        <select id="theme-select-guru" class="form-control mt-2 text-sm min-w-[160px] cursor-pointer appearance-none pr-8 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200 dark:focus:border-teal-500 dark:focus:ring-teal-500">
+                        <!-- Menggunakan id="theme-select" agar otomatis dibaca oleh script global -->
+                        <select id="theme-select" class="form-control mt-2 text-sm min-w-[160px] cursor-pointer appearance-none pr-8 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200 dark:focus:border-teal-500 dark:focus:ring-teal-500">
                             <option value="light" class="dark:bg-slate-900">Light</option>
                             <option value="dark" class="dark:bg-slate-900">Dark</option>
                             <option value="auto" class="dark:bg-slate-900">Auto</option>
@@ -205,34 +205,5 @@
             button.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
         }
 
-        // ==========================================
-        // SCRIPT LOCALSTORAGE UNTUK THEME-SELECT-GURU
-        // ==========================================
-        document.addEventListener('DOMContentLoaded', function() {
-            const themeSelectGuru = document.getElementById('theme-select-guru');
-            
-            if (themeSelectGuru) {
-                // 1. Baca tema aktif dari localStorage saat halaman dimuat
-                const activeTheme = localStorage.getItem('theme') || 'auto';
-                themeSelectGuru.value = activeTheme;
-
-                // 2. Dengarkan perubahan dari user (Event 'change')
-                themeSelectGuru.addEventListener('change', function() {
-                    const newTheme = this.value;
-                    const html = document.documentElement;
-                    const isDarkOS = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    
-                    // Simpan ke LocalStorage
-                    localStorage.setItem('theme', newTheme);
-                    
-                    // Tambah/Hapus class 'dark' secara real-time
-                    if (newTheme === 'dark' || (newTheme === 'auto' && isDarkOS)) {
-                        html.classList.add('dark');
-                    } else {
-                        html.classList.remove('dark');
-                    }
-                });
-            }
-        });
     </script>
 @endpush

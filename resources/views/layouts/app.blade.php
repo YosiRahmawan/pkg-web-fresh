@@ -127,7 +127,7 @@
     </script>
 </head>
 
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-200">
     {{-- Ambient background blobs for subtle glassmorphism depth --}}
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
         <div class="absolute -right-32 top-16 h-[28rem] w-[28rem] rounded-full bg-cyan-500/[.07] blur-3xl"></div>

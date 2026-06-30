@@ -22,7 +22,7 @@
                 <div class="flex items-center gap-2">
                     <div class="text-right">
                         <p class="text-xs text-slate-500">Preferensi Tema</p>
-                        <select id="themeSelect" class="form-control text-sm mt-1">
+                        <select id="theme-select" class="form-control text-sm mt-1">
                             <option value="light" @selected($user->theme_preference === 'light')>Light</option>
                             <option value="dark" @selected($user->theme_preference === 'dark')>Dark</option>
                             <option value="auto" @selected($user->theme_preference === 'auto')>Auto</option>
@@ -214,7 +214,7 @@
             event.target.closest('.tab-btn').classList.remove('border-transparent');
         }
 
-        document.getElementById('themeSelect')?.addEventListener('change', function() {
+        document.getElementById('theme-select')?.addEventListener('change', function() {
             fetch('{{ route("admin.settings.updateTheme") }}', {
                 method: 'POST',
                 headers: {
@@ -224,30 +224,7 @@
                 body: JSON.stringify({
                     theme: this.value
                 })
-            }).then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    applyTheme(this.value);
-                }
             });
         });
-
-        function applyTheme(theme) {
-            const html = document.documentElement;
-            if (theme === 'dark') {
-                html.classList.add('dark');
-            } else if (theme === 'light') {
-                html.classList.remove('dark');
-            } else {
-                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    html.classList.add('dark');
-                } else {
-                    html.classList.remove('dark');
-                }
-            }
-        }
-
-        const theme = document.getElementById('themeSelect')?.value || 'light';
-        applyTheme(theme);
     </script>
 @endpush
